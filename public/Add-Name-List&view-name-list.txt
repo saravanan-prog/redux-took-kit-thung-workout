@@ -1,0 +1,46 @@
+import React, { useEffect, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+
+
+function AddNameList(){
+
+  const [nameList,setNameList] = useState('')
+  const [addList,setAddlist] = useState([])
+
+  return <div>
+
+       <input type ="text" onChange = { (e)=> setNameList(e.target.value) } />
+
+       <button  onClick = { () => setAddlist([...addList,nameList]) }> ADD </button>
+
+        <ViewNameList 
+           addList = {addList}
+        />
+
+  </div>
+
+}
+function ViewNameList( {addList} ){
+
+  return <div>
+
+        <h1> you have added Name List</h1>
+
+         {addList.length != 0 && (
+            addList.map((value,index)=>{
+              return <h3 key ={index} > {value} </h3>
+            })
+         )}
+  </div>
+}
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <AddNameList />
+  </React.StrictMode>
+);
+
+

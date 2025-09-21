@@ -1,0 +1,107 @@
+import React, { useEffect, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+
+
+function TableRow( { tableHeading, tableData,componentType} ){
+    return <table border = {2}>
+        <tr>
+            <th> {tableHeading[0]} </th>
+            <th>{ tableHeading[1]} </th>
+        </tr>
+        
+          {tableData.length!=0 &&
+              tableData.map((value,index) => {
+                return <tr>
+                  {componentType == 'Employee' && (
+                      <React.Fragment>
+                           <td>{value.empId}</td>
+                           <td>{value.name}</td>
+                      </React.Fragment>
+                      
+                  )}
+                  {componentType == 'studnet' && (
+                    <React.Fragment>
+                         <td>{value.studentID}</td>
+                         <td>{value.studentname}</td>
+                    </React.Fragment>
+                    
+                )}
+                   
+                </tr>
+              })
+            
+          }
+        
+    </table>
+}
+
+
+function EmployeeInformation(){
+  const employee = [
+      {
+        empId:1,
+        name:'Saravanan'
+      },
+      {
+        empId:2,
+        name:'Sajitha'
+      },
+      {
+        empId:3,
+        name:'kirthika'
+      }
+  ]
+  const [employeeInfo,setEmployeeInfo] = useState(employee)
+
+  return <div>
+       <h1> Employee Details </h1>
+        <TableRow 
+            tableHeading = { ['EmployeeID','EmployeeName']}
+            tableData = { employeeInfo }
+            componentType = {"Employee"}
+        />
+    </div>
+}
+
+
+function StudentInformation() {
+  const student = [
+    {
+       studentID:1,
+       studentname:'raja'
+    },
+    {
+       studentID:2,
+       studentname:'kamal'
+    },
+    {
+       studentID:3,
+       studentname:'vishwa'
+    }
+  ]
+  const [studentInfo,setStudentInfo] = useState(student)
+
+  return <div>
+       <h1> Student Information</h1>
+
+       <TableRow 
+            tableHeading = { ['Student ID','Student Name']}
+            tableData = { student }
+            componentType = {"studnet"}
+        />
+
+  </div>
+ 
+
+}
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <EmployeeInformation />
+    <StudentInformation />
+  </React.StrictMode>
+);
+
+

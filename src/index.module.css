@@ -1,0 +1,20 @@
+p {
+    color:red;
+    background-color: yellow;
+    text-align: center;
+    font-size: 30px;
+}
+
+.welcomeMsg {
+     color:white;
+     background-color: blueviolet;
+}
+
+#listing{
+     
+    background-color: red;
+}
+
+.btnStyle{
+    width: 80%;
+}

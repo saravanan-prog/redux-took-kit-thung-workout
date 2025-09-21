@@ -1,0 +1,66 @@
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+const CreateFood = createContext()
+
+
+function Parent(){
+
+  const [foodItems,setFoodItems] = useState(['Biriyani','FriedRice','Chicken'])
+  const [drinks,setDrinks]= useState(['milk','Coak','pipsy'])
+  const [desert,setDesert] = useState(['iceCream','Glob Jam'])
+
+  return <div>
+        <CreateFood.Provider  value = {{
+            'foodItems':foodItems,
+            'drinks':drinks,
+            'desert':desert
+
+        }}>
+            <Child1 />
+            
+        </CreateFood.Provider>
+          
+  </div>
+}
+
+function Child1(){
+    return <div>
+       <h1> Child 1 </h1>
+       <Child2 />
+    </div>
+}
+
+function Child2(){
+  return <div>
+       <h1> Child 2 </h1>
+       <Child3 />
+  </div>
+}
+
+function Child3(){
+
+  const data = useContext(CreateFood)
+  const {foodItems,drinks,desert} = data
+
+  
+
+
+  return <div>
+      <h1> Child 3 </h1>
+        <div>
+            <h6> food Items - {foodItems} </h6>
+        </div>
+  </div>
+}
+
+
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <Parent />
+  </React.StrictMode>
+);
+

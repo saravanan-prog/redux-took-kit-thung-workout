@@ -1,0 +1,109 @@
+USE FORM HOOK:
+---------------
+    Need to install  - npm install react-hook-form
+
+    1. register : all Form filed name and valiation pattern should be declare in this function
+    2. handleSubmit : This is method of submit action { handleSubmit(customfunction)}
+    3. getValues   :  getValues method maintain all field values.
+    4. formState:{errors} : Error Maintain state.
+
+
+
+Validations
+----------
+    1. required
+    2. min 
+    3. max
+    4. minLength
+    5. maxLength
+    6. pattern
+    7. validate (callback) - custom valdation purpose.
+
+Example
+
+import axios from 'axios';
+import { useForm } from 'react-hook-form';
+
+ 
+function LoginPage(){
+
+   const { 
+      register,
+      handleSubmit,
+      getValues,
+      formState:{errors}
+    
+    } = useForm()
+
+   
+
+    const formSubmit = (data) => {
+        console.log("data::::",data)
+        // API call code.
+    }
+
+  return <div>
+       <h1> LoginForm</h1>
+       <form onSubmit = { handleSubmit(formSubmit) }>
+          <div>
+              <label> Email * </label>
+              <input type ="text"
+
+                {...register('username',{
+                      required: true,
+                      pattern : /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/
+                })}
+              />
+
+              {errors?.username?.type === 'required' && <p>Username name is required</p>}
+              { errors?.username?.type ==='pattern' && <p> Username Pattern missmatch (@)</p>}
+
+          </div>
+          <div>
+              <lable> Password *</lable>
+              <input type = "password" 
+                  {...register("password",
+                     {
+                       required:true,
+                       minLength:3,
+                       maxLength:8,
+                       pattern:/^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{6,16}$/
+                        
+                     }
+                   )}
+              />
+             {errors?.password?.type ==='required' && <p> Password field is manditory</p>}
+             {errors?.password?.type ==='minLength' && <p>Password minimum must 3 character</p>}
+             {errors?.password?.type ==='maxLength' && <p>Password maximum limit 8 character</p>}
+             {errors?.password?.type ==='pattern' && <p>Password Pattern mismattch</p>}
+
+          </div>
+          <div>
+              <label> Confirm Password</label>
+              <input type ="password" {...register('confirmPassword',{
+                     required:true,
+                     validate: (values) => {
+                        const { password } = getValues()
+                        return password === values 
+                     }
+              })} />
+               {errors?.confirmPassword?.type ==='required' && <p> confirm Password field is manditory</p>}
+               {errors?.confirmPassword?.type ==='validate' && <p> Confirm Password mus mach...</p>}
+          </div>
+          <div>
+             <input type ="submit" />
+          </div>
+       </form>
+  </div>
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+
+    <LoginPage />
+    
+  </React.StrictMode>
+);
+
+

@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+
+
+function Listing( {listingData} ) {
+
+  return <ul>
+        { listingData.length != 0 &&
+          listingData.map((value) => {
+            return <li> {value} </li> 
+          })
+        }
+      
+  </ul>
+}
+
+function Fruits(){
+  const [ fruit,setFruit] = useState(["apple","orange","mango"])
+  return <div>
+       <h1> Fruit Listing </h1>
+       <Listing 
+          listingData = {fruit}
+       />
+  </div>
+}
+function Vegtable() {
+  const [ vegtable,setVegtable] = useState(["potatoo","onion","cabage"])
+  return <div>
+        <h1> vegtable Listing </h1>
+        <Listing
+            listingData = {vegtable}
+          />
+</div>
+}
+
+
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+      <Fruits />
+      <Vegtable />
+  </React.StrictMode>
+);
+
+

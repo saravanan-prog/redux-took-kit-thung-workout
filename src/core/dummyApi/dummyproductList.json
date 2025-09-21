@@ -1,0 +1,20 @@
+[
+    {
+       "id":1,
+       "productName":"Lenovo",
+       "price":5000,
+       "description":"Lenovo is fastest Growing laptop"
+    },
+    {
+        "id":2,
+        "productName":"Dell",
+        "price":5000,
+        "description":"Dell is super fast  laptop"
+     },
+     {
+        "id":3,
+        "productName":"HP",
+        "price":5000,
+        "description":"HP use friendly laptop"
+     }
+]
